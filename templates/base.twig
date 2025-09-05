@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Календарь - {{ month_name }} {{ year }} ({{ type }})</title>
+    <style>
+        .calendar {
+            max-width: 800px;
+            margin: 0 auto;
+            font-family: Arial, sans-serif;
+        }
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .week {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        .day {
+            padding: 10px;
+            margin: 5px;
+            text-align: center;
+            border: none;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+        }
+        .today {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+        .nav-link {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav-link:hover {
+            background-color: #0056b3;
+        }
+        .format-links {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .format-links a {
+            margin: 0 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .format-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    {% block styles %}{% endblock %}
+</head>
+<body>
+{% block calendar %}
+    <div class="calendar-header">
+        <h1>{{ month_name }} {{ year }} ({{ type }})</h1>
+    </div>
+
+    <div class="format-links">
+        <a href="{{ path('calendar_table_year_month', {year: year, month: month}) }}">Таблица</a>
+        <a href="{{ path('calendar_weekends_year_month', {year: year, month: month}) }}">Выходные</a>
+        <a href="{{ path('calendar_list_year_month', {year: year, month: month}) }}">Список</a>
+    </div>
+
+    <div class="calendar-nav">
+    <a href="{{ path(self_path, prev_month) }}" class="nav-link">
+        ← Предыдущий месяц
+    </a>
+    <a href="{{ path('calendar_default', {path: self_path}) }}" class="nav-link">
+        Сегодня
+    </a>
+    <a href="{{ path(self_path, next_month) }}" class="nav-link">
+        Следующий месяц →
+    </a>
+    </div>
+{% endblock %}
+</body>
+</html>

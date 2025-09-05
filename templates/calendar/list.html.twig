@@ -1,0 +1,56 @@
+{% extends 'base.twig' %}
+
+{% block styles %}
+    <style>
+        .day-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .day-item {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .weekend {
+            background-color: #ffe6e6;
+            color: #d00;
+            font-weight: bold;
+        }
+        .day-number {
+            font-weight: bold;
+            min-width: 30px;
+        }
+        .day-name {
+            flex-grow: 1;
+            margin-left: 15px;
+        }
+    </style>
+{% endblock %}
+
+{% block calendar %}
+<div class="calendar">
+    {{ parent() }}
+
+    <div class="day-list">
+        {% for week in weeks %}
+            {% for day in week %}
+                {% if day is not null %}
+                    {% set dayOfWeek = loop.index0 % 7 + 1 %}
+                    {% set isWeekend = dayOfWeek >= 6 %}
+                    {% set isToday = current_date|date('Y-m-d') == (year ~ '-' ~ month ~ '-' ~ day)|date('Y-m-d') %}
+                    {% set dayNames = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'] %}
+
+                    <div class="day-item {% if isWeekend %}weekend{% endif %} {% if isToday %}today{% endif %}">
+                        <span class="day-number">{{ day }}</span>
+                        <span class="day-name">{{ dayNames[dayOfWeek - 1] }}</span>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
